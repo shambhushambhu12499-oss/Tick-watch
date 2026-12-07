@@ -143,3 +143,21 @@ elif page == "Sensor Monitoring":
 
 st.sidebar.divider()
 st.sidebar.caption("Tick Watch | Project Prototype 2026")
+elif page == "AI Screening":
+    st.title("AI Tick Screening")
+    st.write("Upload a photograph of a dog for screening.")
+
+    image = st.file_uploader(
+        "Upload dog photograph",
+        type=["jpg", "jpeg", "png"],
+        key="ai_image"
+    )
+
+    if image is not None:
+        st.image(image, caption="Uploaded dog photograph")
+
+        if st.button("Start AI Screening"):
+            st.warning(
+                "AI model is not connected yet. "
+                "This is a prototype screening interface."
+            )
